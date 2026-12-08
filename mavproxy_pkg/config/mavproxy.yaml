@@ -1,0 +1,16 @@
+/**:
+  ros__parameters:
+
+    # 資訊來源
+    source: "/dev/ttyACM0:57600"
+
+    # 輸出地址 udpout:<IP>:<Port>
+    outputs:
+      - "udpout:127.0.0.1:14560"
+      - "udpout:127.0.0.1:14570"
+
+    # 判定斷線計時器
+    message_timeout: 5.0
+
+    # 等待重新連接計時器
+    reconnect_interval: 2.0

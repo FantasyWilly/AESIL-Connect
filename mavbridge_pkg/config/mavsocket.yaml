@@ -1,0 +1,15 @@
+/**:
+  ros__parameters:
+
+    # 溝通橋樑
+    bridge_type: "socket"
+
+    # 也可用 /dev/ttyACM0:57600 直接連接飛控。
+    source: "udpin:127.0.0.1:14560"
+    ws_host: "0.0.0.0"
+    ws_port: 8765
+
+    # 每個 Client 的待傳資料上限，過慢的 Client 會被關閉
+    client_queue_size: 100
+    message_timeout: 5.0
+    reconnect_interval: 2.0

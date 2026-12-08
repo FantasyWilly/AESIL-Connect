@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<launch>
+
+  <!-- Bridge_Type, MAVLink Source -->
+  <arg name="bridge_type" default="socket" description="socket"/>
+  <arg name="source" default="udpin:127.0.0.1:14560" description="device or URL"/>
+
+  <!-- YAML Setting -->
+  <arg name="config" default="$(find-pkg-share mavbridge_pkg)/config/mavsocket.yaml"/>
+
+  <!-- MAVBridge node -->
+  <node pkg="mavbridge_pkg" exec="mavbridge_node" name="mavbridge_node" output="screen">
+    <param from="$(var config)"/>
+    <param name="bridge_type" value="$(var bridge_type)" type="str"/>
+    <param name="source" value="$(var source)" type="str"/>
+  </node>
+</launch>

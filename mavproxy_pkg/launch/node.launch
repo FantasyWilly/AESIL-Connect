@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<launch>
+
+  <!-- MAVLink Source -->
+  <arg name="source" default="/dev/ttyACM0:57600" description="Serial device or pymavlink URL"/>
+
+  <!-- YAML Setting -->
+  <arg name="config" default="$(find-pkg-share mavproxy_pkg)/config/mavproxy.yaml"/>
+
+  <!-- MAVProxy node -->
+  <node pkg="mavproxy_pkg" exec="mavproxy_node" name="mavproxy_node" output="screen">
+    <param from="$(var config)"/>
+    <param name="source" value="$(var source)" type="str"/>
+  </node>
+</launch>
