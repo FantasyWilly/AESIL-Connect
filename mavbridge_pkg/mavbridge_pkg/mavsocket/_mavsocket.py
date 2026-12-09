@@ -9,8 +9,8 @@ SPDX-License-Identifier: Apache-2.0
 
 功能總覽:
     • 使用單一 pymavlink 連線雙向轉發 MAVLink 與 WebSocket binary 資料
-    • 管理來源逾時、重連與 WebSocket Client 生命週期
-    • 每個 Client 使用有限佇列，慢速 Client 不阻塞其他連線
+    • 管理來源逾時, 重連與 WebSocket Client 生命週期
+    • 每個 Client 使用有限佇列, 慢速 Client 不阻塞其他連線
 """
 
 # ------------------------------------------------------------------------------------ #
@@ -28,6 +28,9 @@ from websockets.exceptions import ConnectionClosed
 from websockets.legacy.server import serve
 
 
+# ------------------------------------------------------------------------------------ #
+# logger 設定
+# ------------------------------------------------------------------------------------ #
 log = logging.getLogger("MAVBridge")
 
 
@@ -49,7 +52,7 @@ class MavSocket:
                 raise ValueError("baudrate 必須為正整數")
             self.source = device if separator else self.source
             self.source_options = {"baud": baud}
-        # TCP 不在 pymavlink 內反覆重試，由主迴圈安排下一次連線。
+        # TCP 不在 pymavlink 內反覆重試, 由主迴圈安排下一次連線
         elif self.source.startswith("tcp:"):
             self.source_options = {"retries": 1}
 
@@ -79,7 +82,7 @@ class MavSocket:
             self.disconnect_source(exc)
 
     def disconnect_source(self, reason):
-        log.warning("來源斷線: %s；稍後重試", reason)
+        log.warning("來源斷線: %s 稍後重試", reason)
         self.close()
         self.next_retry = time.monotonic() + self.retry_interval
 
@@ -107,12 +110,12 @@ class MavSocket:
                 if not self.connected:
                     self.connected = True
                     log.info("來源已連線: %s", self.source)
-                # 不解碼或重組 MAVLink，保留原本的 binary 串流協定。
+                # 不解碼或重組 MAVLink, 保留原本的 binary 串流協定
                 for client, queue in list(self.clients.items()):
                     if queue.full():
                         self.clients.pop(client, None)
                         queue.get_nowait()
-                        queue.put_nowait(None)  # 通知 writer 關閉慢速 Client。
+                        queue.put_nowait(None)  # 通知 writer 關閉慢速 Client
                     else:
                         queue.put_nowait(bytes(data))
             if time.monotonic() - self.last_message >= self.timeout:
@@ -122,7 +125,7 @@ class MavSocket:
 
     # ---------------------------- Client 指令回傳來源 ---------------------------- #
     def write_source(self, data):
-        # 斷線期間丟棄指令，不排隊等待重新連線。
+        # 斷線期間丟棄指令, 不排隊等待重新連線
         if not isinstance(data, bytes) or not data or not self.connected:
             return
         try:

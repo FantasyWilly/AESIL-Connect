@@ -10,7 +10,7 @@ SPDX-License-Identifier: Apache-2.0
 功能總覽:
     • 解析 serial 或 UDP 等 MAVLink 來源
     • 共用 FCU 與 UDP Client 的雙向封包轉發
-    • 管理飛控心跳、逾時重連與連線資源釋放
+    • 管理飛控心跳, 逾時重連與連線資源釋放
 
 遵循:
     • Google Python Style Guide (含區段標題)
@@ -29,6 +29,9 @@ import time
 from pymavlink import mavutil
 
 
+# ------------------------------------------------------------------------------------ #
+# logger 設定
+# ------------------------------------------------------------------------------------ #
 log = logging.getLogger("MAVProxy")
 
 # ------------------------------------------------------------------------------------ #
@@ -130,7 +133,7 @@ class MavProxy:
 
     # ---------------------------- 接收 Client 回傳指令 ---------------------------- #
     def poll_outputs(self):
-        """從各 output 的同一個 socket 讀取回傳指令。"""
+        """從各 output 的同一個 socket 讀取回傳指令"""
         for url, link in self.outputs.items():
             for _ in range(100):
                 try:

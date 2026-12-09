@@ -16,20 +16,21 @@ SPDX-License-Identifier: Apache-2.0
 # ------------------------------------------------------------------------------------ #
 # Import
 # ------------------------------------------------------------------------------------ #
+# 第三方套件
 import asyncio
 import logging
 
+# ROS2 Python API
 import rclpy
 from rclpy.node import Node
 from rclpy.executors import ExternalShutdownException
 
 # ---------------------------- 選擇轉發類型 ---------------------------- #
 def bridge_class(bridge_type: str):
-    """依 bridge_type 載入對應實作；新增類型時在此擴充。"""
     if bridge_type == 'socket':
         from mavbridge_pkg.mavsocket._mavsocket import MavSocket
         return MavSocket
-    raise ValueError(f"不支援的 bridge_type: {bridge_type!r}，目前支援 socket")
+    raise ValueError(f"不支援的 bridge_type: {bridge_type!r}, 目前支援 socket")
 
 
 # ------------------------------------------------------------------------------------ #
