@@ -2,7 +2,7 @@
 <launch>
 
   <!-- MAVLink Source -->
-  <arg name="mav_source" default="/dev/ttyACM0:57600" description="device or URL"/>
+  <arg name="mav_source" default="/dev/ttyACM0:57600" description="Serial device or pymavlink URL"/>
 
   <!-- YAML Setting -->
   <arg name="config" default="$(find-pkg-share mavproxy_pkg)/config/mavproxy.yaml"/>
