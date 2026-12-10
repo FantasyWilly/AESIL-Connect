@@ -21,7 +21,11 @@ setup(
     maintainer_email='bc697522h04@gmail.com',
     description='TODO: Package description',
     license='TODO: License declaration',
-    tests_require=['pytest'],
+    extras_require={
+        'test': [
+            'pytest',
+        ],
+    },
     entry_points={
         'console_scripts': [
             'mavproxy_node = mavproxy_pkg.mavproxy_node:main',
