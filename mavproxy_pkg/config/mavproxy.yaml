@@ -2,10 +2,10 @@
   ros__parameters:
 
     # 資訊來源
-    source: "/dev/ttyACM0:57600"
+    mav_source: "/dev/ttyACM0:57600"
 
     # 輸出地址 udpout:<IP>:<Port>
-    outputs:
+    mav_outputs:
       - "udpout:127.0.0.1:14560"
       - "udpout:127.0.0.1:14570"
 

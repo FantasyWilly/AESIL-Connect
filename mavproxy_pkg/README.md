@@ -11,7 +11,7 @@
   - *Step2* 修改 mavproxy.launch 檔
 
     ```xml
-    <arg name="source" default="/dev/ttyACM0:57600" description="device or URL"/>
+    <arg name="mav_source" default="/dev/ttyACM0:57600" description="device or URL"/>
     ```
     ---
 

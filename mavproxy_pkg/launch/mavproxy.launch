@@ -2,14 +2,14 @@
 <launch>
 
   <!-- MAVLink Source -->
-  <arg name="source" default="/dev/ttyACM0:57600" description="device or URL"/>
+  <arg name="mav_source" default="/dev/ttyACM0:57600" description="device or URL"/>
 
   <!-- YAML Setting -->
   <arg name="config" default="$(find-pkg-share mavproxy_pkg)/config/mavproxy.yaml"/>
 
   <!-- Include MAVProxy node launch -->
   <include file="$(find-pkg-share mavproxy_pkg)/launch/node.launch">
-    <arg name="source" value="$(var source)"/>
+    <arg name="mav_source" value="$(var mav_source)"/>
     <arg name="config" value="$(var config)"/>
   </include>
 </launch>

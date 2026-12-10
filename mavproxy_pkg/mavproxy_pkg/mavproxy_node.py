@@ -9,7 +9,7 @@ SPDX-License-Identifier: Apache-2.0
 
 功能總覽:
     • 統一讀取 MAVLink 來源, UDP 輸出與重連參數
-    • 透過 ROS2 timer 驅動共用轉發基底
+    • 透過 ROS2 timer 驅動雙向轉發元件
     • 統一管理節點與連線資源
 
 遵循:
@@ -22,6 +22,7 @@ SPDX-License-Identifier: Apache-2.0
 # ------------------------------------------------------------------------------------ #
 # 標準庫
 import logging
+from contextlib import ExitStack
 
 # ROS2 Python API
 import rclpy
@@ -29,24 +30,23 @@ from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 
 # 專案模組
-from mavproxy_pkg.base_mavproxy._base_mavproxy import MavProxy
+from mavproxy_pkg.mavproxy._mavproxy import MavProxy
 
 
 # ------------------------------------------------------------------------------------ #
 # MAVLink ROS2 節點
 # ------------------------------------------------------------------------------------ #
 class MavProxyNode(Node):
-    """讀取 ROS2 參數, 透過 timer 驅動共用轉發基底"""
-
     # ---------------------------- 初始化元件與狀態 ---------------------------- #
     def __init__(self):
         super().__init__('mavproxy_node')
-        self.proxy = None
+        self.resources = ExitStack()
+        self._closed = False
         try:
             # --- 宣告來源, 輸出與重連參數 --- #
             defaults = {
-                'source': '/dev/ttyACM0:57600',
-                'outputs': ['udpout:127.0.0.1:14560'],
+                'mav_source': '/dev/ttyACM0:57600',
+                'mav_outputs': ['udpout:127.0.0.1:14560'],
                 'message_timeout': 5.0,
                 'reconnect_interval': 2.0,
             }
@@ -55,19 +55,27 @@ class MavProxyNode(Node):
                 for name, value in defaults.items()
             }
             
-            # --- 建立轉發基底與週期收發 timer --- #
+            # --- 建立轉發元件並註冊資源釋放 --- #
             self.proxy = MavProxy(config)
+            self.resources.callback(self.proxy.close)
             self.proxy.open_outputs()
-            self.create_timer(0.01, self.proxy.step)
-        except Exception:
+
+            # --- 建立週期收發計時器 --- #
+            self.timer = self.create_timer(0.01, self.proxy.step)
+            self.resources.callback(self.timer.cancel)
+        except BaseException:
             self.destroy_node()
             raise
 
     # ---------------------------- 釋放節點與連線資源 ---------------------------- #
     def destroy_node(self):
-        if self.proxy is not None:
-            self.proxy.close()
-        return super().destroy_node()
+        if self._closed:
+            return
+        self._closed = True
+        try:
+            self.resources.close()
+        finally:
+            super().destroy_node()
 
 
 # ------------------------------------------------------------------------------------ #
