@@ -24,12 +24,10 @@ source ~/.bashrc
 
 ## <div align="center">Manual</div>
 
-  > ★ MAVBridge
+  > ★ Architecture - [程式架構](docs/Architecture.md)
 
-  [MAVBridge 使用說明](./mavbridge_pkg/README.md)
+  > ★ MAVBridge    - [MAVBridge 使用說明](./mavbridge_pkg/README.md)
 
-  > ★ MAVProxy
-
-  [MAVProxy   使用說明](./mavproxy_pkg/README.md)
+  > ★ MAVProxy     - [MAVProxy   使用說明](./mavproxy_pkg/README.md)
 
 ---
